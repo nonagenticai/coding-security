@@ -50,7 +50,7 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff==0.17.6",
     "fakeredis[lua]>=2.41.0",
-    "ty==0.0.112",
+    "ty==1.1.0",
 ]
 
 [build-system]
@@ -71,7 +71,7 @@ dev = [
     # wrapper's closure and dies on a native `method_descriptor` on Python 3.14, which is
     # every FakeRedis fixture once redis is 8.2 (see #17).
     "fakeredis[lua]>=2.41.0",
-    "ty==0.0.112",
+    "ty==1.1.0",
     # PYSEC-2026-3721: pip 26.1.2 is vulnerable (transitive via pip-audit -> pip-api -> pip); explicit floor so a re-lock cannot regress
     "pip>=26.2.2",
     "pytest-xdist>=3.8.0",

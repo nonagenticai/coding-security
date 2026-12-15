@@ -4,3 +4,14 @@
 # `\.internal` is an unanchored ERE, so it also matches Python identifiers that
 # merely start with "internal_". This is a model field name, not a host.
 *:internal_endpoint    # ContainerConfig field name
+#
+# Kubernetes service DNS (`.svc.cluster.local`). Reviewed 2026-12-15 (issue #22).
+# Each rule is pinned to one file and one exact key/host:port: a functional
+# in-cluster default in the local compose file, or a synthetic test fixture
+# value. None carries a credential, a node identity or a tailnet address; there
+# is deliberately no bare-suffix rule.
+docker-compose.yml:PGBOUNCER_URL:.*pgbouncer\.pgbouncer\.svc\.cluster\.local:6432/code_graph   # functional in-cluster PgBouncer default in the local compose file
+tests/conftest.py:CONTAINERS_SERVICE_URL.*coding-containers\.coding-containers\.svc\.cluster\.local:8691   # synthetic test fixture default env
+tests/unit/test_settings.py:REDIS_URL.*redis\.redis\.svc\.cluster\.local:6379/0   # synthetic fixture value in a monkeypatch.setenv call
+tests/unit/test_settings.py:.*coding-containers\.coding-containers\.svc\.cluster\.local:8691   # synthetic fixture assertion of the settings default
+tests/unit/test_tracing_wiring.py:OTLP_TRACES_ENDPOINT.*tempo\.tempo\.svc\.cluster\.local:4318/v1/traces   # synthetic fixture endpoint

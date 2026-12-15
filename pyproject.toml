@@ -22,11 +22,14 @@ dependencies = [
     "structlog>=26.1.0",
     "coding-client>=1.20.0",  # >=1.19.0: CodingWorkspacesClient — the canonical typed workspace client; every workspace call in this service goes through it so route paths and query-param names are spelled once, in the SDK, instead of hand-built per call site. >=1.17.0: setup_tracing() — refuses a post-startup call, which is how this service's own tracing exported nothing for months. >=1.11.0: outbound helpers take `service_token=`, so this service can vouch for a customer tenant (Authorization = our own licence, X-Tenant-Id = the customer)
     # OpenTelemetry
-    "opentelemetry-api>=1.45.1",
-    "opentelemetry-sdk>=1.45.1",
-    "opentelemetry-exporter-otlp-proto-http>=1.45.1",
-    "opentelemetry-instrumentation-fastapi>=0.66b1",
-    "opentelemetry-instrumentation-httpx>=0.66b1",
+    # Upper bounds mirror logfire-sdk (via pydantic-ai[logfire]): it caps opentelemetry-*
+    # <1.46 and instrumentation/exporter <0.67b0, so 1.46.1 cannot resolve. Without the
+    # bounds Dependabot proposes the unresolvable upgrade and the job errors (measured 2026-12-15).
+    "opentelemetry-api>=1.45.1,<1.46",
+    "opentelemetry-sdk>=1.45.1,<1.46",
+    "opentelemetry-exporter-otlp-proto-http>=1.45.1,<1.46",
+    "opentelemetry-instrumentation-fastapi>=0.66b1,<0.67b0",
+    "opentelemetry-instrumentation-httpx>=0.66b1,<0.67b0",
     "packaging>=25.0",
     "pip-audit>=2.10.1",
     # Real source-SAST + secret engines (runtime: must ship in the --no-dev venv)

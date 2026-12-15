@@ -1,4 +1,7 @@
 version: 2
+# Re-validated 2026-12-15: the direct opentelemetry dependencies are upper-bounded to
+# logfire-sdk's range (<1.46 / instrumentation <0.67b0) in pyproject.toml, so the
+# update group resolves. This touch makes Dependabot re-evaluate the stale job.
 updates:
   - package-ecosystem: uv
     directory: /

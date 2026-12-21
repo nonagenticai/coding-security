@@ -51,9 +51,9 @@ dev = [
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.1",
     "pytest-cov>=7.1.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "fakeredis[lua]>=2.41.0",
-    "ty==1.4.0",
+    "ty==1.5.0",
 ]
 
 [build-system]
@@ -68,13 +68,13 @@ dev = [
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.1",
     "pytest-cov>=7.1.0",
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "detect-secrets>=1.5.0",
     # >=2.41.0: understands redis-py 8.2's _deprecated_args_layers. 2.40.0 walks the
     # wrapper's closure and dies on a native `method_descriptor` on Python 3.14, which is
     # every FakeRedis fixture once redis is 8.2 (see #17).
     "fakeredis[lua]>=2.41.0",
-    "ty==1.4.0",
+    "ty==1.5.0",
     # PYSEC-2026-3721: pip 26.1.2 is vulnerable (transitive via pip-audit -> pip-api -> pip); explicit floor so a re-lock cannot regress
     "pip>=26.2.2",
     "pytest-xdist>=3.8.0",
